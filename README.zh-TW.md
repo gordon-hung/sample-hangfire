@@ -1,6 +1,6 @@
-# ghlearning-hangfire-sample
+# sample-hangfire
 
-[![GitHub Actions](https://github.com/gordon-hung/ghlearning-hangfire-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-hangfire-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-hangfire-sample) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-hangfire-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-hangfire-sample)
+[![GitHub Actions](https://github.com/gordon-hung/sample-hangfire/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-hangfire/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-hangfire) [![codecov](https://codecov.io/github/gordon-hung/sample-hangfire/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-hangfire)
 
 [English](README.md) | **繁體中文**
 
@@ -12,13 +12,13 @@
 
 | 專案 | 示範內容 |
 |---|---|
-| `GHLearning.HangfireSample.AppFireAndForgetJobs` | 以 `BackgroundJob.Enqueue` 建立即發即忘任務 |
-| `GHLearning.HangfireSample.AppDelayedJobs` | 以 `BackgroundJob.Schedule` 建立延遲任務 |
-| `GHLearning.HangfireSample.AppRecurringJobs` | 以 `RecurringJob.AddOrUpdate` 與 Cron 表達式建立週期任務 |
-| `GHLearning.HangfireSample.AppContinueJob` | 以 `BackgroundJob.ContinueJobWith` 建立接續任務 |
-| `GHLearning.HangfireSample.AppAuthorization` | 保護儀表板：Cookie 登入頁以 `AuthorizationWhitelist:Personnels` 的帳號驗證，`DashboardAuthorizationFilter` 只允許已登入使用者 |
-| `GHLearning.HangfireSample.AppOpenTelemetry` | 以 OpenTelemetry 追蹤 Hangfire 任務 |
-| `GHLearning.HangfireSample.AppSentry` | 以 `Sentry.Hangfire` 監控任務錯誤 |
+| `SampleHangfire.AppFireAndForgetJobs` | 以 `BackgroundJob.Enqueue` 建立即發即忘任務 |
+| `SampleHangfire.AppDelayedJobs` | 以 `BackgroundJob.Schedule` 建立延遲任務 |
+| `SampleHangfire.AppRecurringJobs` | 以 `RecurringJob.AddOrUpdate` 與 Cron 表達式建立週期任務 |
+| `SampleHangfire.AppContinueJob` | 以 `BackgroundJob.ContinueJobWith` 建立接續任務 |
+| `SampleHangfire.AppAuthorization` | 保護儀表板：Cookie 登入頁以 `AuthorizationWhitelist:Personnels` 的帳號驗證，`DashboardAuthorizationFilter` 只允許已登入使用者 |
+| `SampleHangfire.AppOpenTelemetry` | 以 OpenTelemetry 追蹤 Hangfire 任務 |
+| `SampleHangfire.AppSentry` | 以 `Sentry.Hangfire` 監控任務錯誤 |
 
 ## Hangfire 的核心特點
 
@@ -74,7 +74,7 @@
 ```bash
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.HangfireSample.AppRecurringJobs
+dotnet run --project src/SampleHangfire.AppRecurringJobs
 ```
 
 執行測試不需要外部服務：工作只存在記憶體儲存區，並停用 Seq、Sentry 與 OpenTelemetry 匯出。

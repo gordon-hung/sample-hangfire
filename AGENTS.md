@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-hangfire-sample**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **sample-hangfire**.
 
 ## Read the README first
 
@@ -15,19 +15,19 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-hangfire-sample`
-- Solution: `GHLearning.HangfireSample.sln`
+- GitHub: `gordon-hung/sample-hangfire`
+- Solution: `SampleHangfire.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
-- Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
+- Root namespace: `SampleHangfire.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.HangfireSample.AppAuthorization/GHLearning.HangfireSample.AppAuthorization.csproj` (web)
-  - `src/GHLearning.HangfireSample.AppContinueJob/GHLearning.HangfireSample.AppContinueJob.csproj` (web)
-  - `src/GHLearning.HangfireSample.AppDelayedJobs/GHLearning.HangfireSample.AppDelayedJobs.csproj` (web)
-  - `src/GHLearning.HangfireSample.AppFireAndForgetJobs/GHLearning.HangfireSample.AppFireAndForgetJobs.csproj` (web)
-  - `src/GHLearning.HangfireSample.AppOpenTelemetry/GHLearning.HangfireSample.AppOpenTelemetry.csproj` (web)
-  - `src/GHLearning.HangfireSample.AppRecurringJobs/GHLearning.HangfireSample.AppRecurringJobs.csproj` (web)
-  - `src/GHLearning.HangfireSample.AppSentry/GHLearning.HangfireSample.AppSentry.csproj` (web)
-  - `tests/GHLearning.HangfireSample.AppTests/GHLearning.HangfireSample.AppTests.csproj` (tests)
+  - `src/SampleHangfire.AppAuthorization/SampleHangfire.AppAuthorization.csproj` (web)
+  - `src/SampleHangfire.AppContinueJob/SampleHangfire.AppContinueJob.csproj` (web)
+  - `src/SampleHangfire.AppDelayedJobs/SampleHangfire.AppDelayedJobs.csproj` (web)
+  - `src/SampleHangfire.AppFireAndForgetJobs/SampleHangfire.AppFireAndForgetJobs.csproj` (web)
+  - `src/SampleHangfire.AppOpenTelemetry/SampleHangfire.AppOpenTelemetry.csproj` (web)
+  - `src/SampleHangfire.AppRecurringJobs/SampleHangfire.AppRecurringJobs.csproj` (web)
+  - `src/SampleHangfire.AppSentry/SampleHangfire.AppSentry.csproj` (web)
+  - `tests/SampleHangfire.AppTests/SampleHangfire.AppTests.csproj` (tests)
 
 ## Build and test
 

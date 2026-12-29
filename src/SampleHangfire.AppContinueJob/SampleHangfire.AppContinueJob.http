@@ -1,0 +1,6 @@
+@SampleHangfire.AppContinueJob_HostAddress = http://localhost:5123
+
+GET {{SampleHangfire.AppContinueJob_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

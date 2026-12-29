@@ -1,0 +1,6 @@
+@SampleHangfire.AppRecurringJobs_HostAddress = http://localhost:5049
+
+GET {{SampleHangfire.AppRecurringJobs_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,6 +1,6 @@
-# ghlearning-hangfire-sample
+# sample-hangfire
 
-[![GitHub Actions](https://github.com/gordon-hung/ghlearning-hangfire-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-hangfire-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-hangfire-sample) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-hangfire-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-hangfire-sample)
+[![GitHub Actions](https://github.com/gordon-hung/sample-hangfire/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-hangfire/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-hangfire) [![codecov](https://codecov.io/github/gordon-hung/sample-hangfire/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-hangfire)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -12,13 +12,13 @@ This repository contains one small ASP.NET Core app per Hangfire feature. Every 
 
 | Project | Demonstrates |
 |---|---|
-| `GHLearning.HangfireSample.AppFireAndForgetJobs` | Fire-and-forget jobs with `BackgroundJob.Enqueue` |
-| `GHLearning.HangfireSample.AppDelayedJobs` | Delayed jobs with `BackgroundJob.Schedule` |
-| `GHLearning.HangfireSample.AppRecurringJobs` | Recurring jobs with `RecurringJob.AddOrUpdate` and cron expressions |
-| `GHLearning.HangfireSample.AppContinueJob` | Continuations with `BackgroundJob.ContinueJobWith` |
-| `GHLearning.HangfireSample.AppAuthorization` | Protecting the dashboard: a cookie login page checks accounts from `AuthorizationWhitelist:Personnels`, and `DashboardAuthorizationFilter` only allows authenticated users |
-| `GHLearning.HangfireSample.AppOpenTelemetry` | Tracing Hangfire jobs with OpenTelemetry |
-| `GHLearning.HangfireSample.AppSentry` | Error monitoring of jobs with `Sentry.Hangfire` |
+| `SampleHangfire.AppFireAndForgetJobs` | Fire-and-forget jobs with `BackgroundJob.Enqueue` |
+| `SampleHangfire.AppDelayedJobs` | Delayed jobs with `BackgroundJob.Schedule` |
+| `SampleHangfire.AppRecurringJobs` | Recurring jobs with `RecurringJob.AddOrUpdate` and cron expressions |
+| `SampleHangfire.AppContinueJob` | Continuations with `BackgroundJob.ContinueJobWith` |
+| `SampleHangfire.AppAuthorization` | Protecting the dashboard: a cookie login page checks accounts from `AuthorizationWhitelist:Personnels`, and `DashboardAuthorizationFilter` only allows authenticated users |
+| `SampleHangfire.AppOpenTelemetry` | Tracing Hangfire jobs with OpenTelemetry |
+| `SampleHangfire.AppSentry` | Error monitoring of jobs with `Sentry.Hangfire` |
 
 ## Key features of Hangfire
 
@@ -74,7 +74,7 @@ Prerequisite: [.NET 11 SDK](https://dotnet.microsoft.com/download).
 ```bash
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.HangfireSample.AppRecurringJobs
+dotnet run --project src/SampleHangfire.AppRecurringJobs
 ```
 
 The tests need no external service: jobs stay in the in-memory storage, and Seq, Sentry and the OpenTelemetry exporters are turned off.

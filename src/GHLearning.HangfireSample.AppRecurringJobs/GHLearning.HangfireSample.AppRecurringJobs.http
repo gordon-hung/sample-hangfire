@@ -1,6 +1,0 @@
-@GHLearning.HangfireSample.AppRecurringJobs_HostAddress = http://localhost:5049
-
-GET {{GHLearning.HangfireSample.AppRecurringJobs_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

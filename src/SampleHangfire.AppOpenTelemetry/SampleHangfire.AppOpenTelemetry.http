@@ -1,0 +1,6 @@
+@SampleHangfire.AppOpenTelemetry_HostAddress = http://localhost:5213
+
+GET {{SampleHangfire.AppOpenTelemetry_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

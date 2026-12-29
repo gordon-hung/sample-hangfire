@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<ItemGroup>
+		<PackageReference Include="coverlet.collector" Version="10.1.1">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="JunitXml.TestLogger" Version="8.1.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+		<PackageReference Include="NSubstitute" Version="6.2.0" />
+		<PackageReference Include="xunit" Version="2.9.3" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\SampleHangfire.AppAuthorization\SampleHangfire.AppAuthorization.csproj" />
+		<ProjectReference Include="..\..\src\SampleHangfire.AppContinueJob\SampleHangfire.AppContinueJob.csproj" />
+		<ProjectReference Include="..\..\src\SampleHangfire.AppDelayedJobs\SampleHangfire.AppDelayedJobs.csproj" />
+		<ProjectReference Include="..\..\src\SampleHangfire.AppFireAndForgetJobs\SampleHangfire.AppFireAndForgetJobs.csproj" />
+		<ProjectReference Include="..\..\src\SampleHangfire.AppOpenTelemetry\SampleHangfire.AppOpenTelemetry.csproj" />
+		<ProjectReference Include="..\..\src\SampleHangfire.AppRecurringJobs\SampleHangfire.AppRecurringJobs.csproj" />
+		<ProjectReference Include="..\..\src\SampleHangfire.AppSentry\SampleHangfire.AppSentry.csproj" />
+	</ItemGroup>
+
+</Project>
