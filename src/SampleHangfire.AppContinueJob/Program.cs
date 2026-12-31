@@ -47,4 +47,4 @@ app.MapControllers();
 var jobId = BackgroundJob.Enqueue((EnqueueHandler handler) => handler.ExecuteAsync());
 BackgroundJob.ContinueJobWith(jobId, (ContinueJobWithHandler handler) => handler.ExecuteAsync());
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);

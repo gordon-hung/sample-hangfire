@@ -47,4 +47,4 @@ BackgroundJob.Schedule(
 	(ScheduleHandler scheduleHandler) => scheduleHandler.ExecuteAsync(),
 	TimeSpan.FromSeconds(3));
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);

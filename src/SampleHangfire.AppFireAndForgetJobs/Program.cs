@@ -46,4 +46,4 @@ app.MapControllers();
 BackgroundJob.Enqueue(
 	(EnqueueHandler handler) => handler.ExecuteAsync());
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);

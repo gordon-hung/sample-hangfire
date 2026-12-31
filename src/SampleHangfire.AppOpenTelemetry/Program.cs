@@ -105,4 +105,4 @@ RecurringJob.AddOrUpdate(
 	}
 );
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);
