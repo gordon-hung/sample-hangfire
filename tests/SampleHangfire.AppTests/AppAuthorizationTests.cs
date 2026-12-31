@@ -50,6 +50,17 @@ public sealed class AppAuthorizationTests : IDisposable
 		Assert.NotEqual(HttpStatusCode.OK, dashboard.StatusCode);
 	}
 
+	[Theory]
+	[InlineData("Account")]
+	[InlineData("Password")]
+	public async Task Login_Fields_Have_A_Label(string field)
+	{
+		var page = await _client.GetStringAsync("/Login/Index");
+
+		Assert.Contains($"<label for=\"{field}\">", page);
+		Assert.Contains($"id=\"{field}\"", page);
+	}
+
 	[Fact]
 	public async Task Opening_Login_Page_Signs_Out()
 	{

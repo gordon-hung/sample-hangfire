@@ -13,11 +13,11 @@
 
 <form asp-action="Login" method="post">
     <div>
-        <label>帳號：</label>
+        <label asp-for="Account">帳號：</label>
         <input asp-for="Account" />
     </div>
     <div>
-        <label>密碼：</label>
+        <label asp-for="Password">密碼：</label>
         <input asp-for="Password" type="password" />
     </div>
     <button type="submit">登入</button>
