@@ -5,7 +5,10 @@
 	  <!-- Hangfire.Core 1.8.x 間接引用 Newtonsoft.Json 11.0.1（GHSA-5crp-9r3c-p9vr），直接指定已修正版本 -->
 	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 	  <PackageReference Include="Hangfire.InMemory" Version="1.0.0" />
-	  <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SampleHangfire.ServiceDefaults\SampleHangfire.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>

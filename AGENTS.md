@@ -27,6 +27,7 @@ The README explains what this sample demonstrates, how it is organised and how t
   - `src/SampleHangfire.AppOpenTelemetry/SampleHangfire.AppOpenTelemetry.csproj` (web)
   - `src/SampleHangfire.AppRecurringJobs/SampleHangfire.AppRecurringJobs.csproj` (web)
   - `src/SampleHangfire.AppSentry/SampleHangfire.AppSentry.csproj` (web)
+  - `src/SampleHangfire.ServiceDefaults/SampleHangfire.ServiceDefaults.csproj` (library, Web API setup shared by the apps)
   - `tests/SampleHangfire.AppTests/SampleHangfire.AppTests.csproj` (tests)
 
 ## Build and test
@@ -44,6 +45,7 @@ CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/d
 ## Conventions
 
 - Follow the existing code style and `.editorconfig` (when present). Match the surrounding code before introducing new patterns.
+- Put setup that is identical in several apps in `SampleHangfire.ServiceDefaults`; keep the Hangfire feature that a sample demonstrates in its own `Program.cs`.
 - Async methods end with `Async`; interfaces start with `I`; prefer constructor injection.
 - Tests use xUnit + NSubstitute. Do not introduce other test or mocking frameworks (NUnit, MSTest, Moq, FakeItEasy). Add or update tests together with behaviour changes.
 - Values in `appsettings*.json` are local development samples. Never commit real secrets, tokens or connection strings.

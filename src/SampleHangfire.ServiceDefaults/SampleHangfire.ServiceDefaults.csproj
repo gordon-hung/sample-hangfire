@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Hangfire" Version="1.8.25" />
+		<!-- Hangfire.Core 1.8.x 間接引用 Newtonsoft.Json 11.0.1（GHSA-5crp-9r3c-p9vr），直接指定已修正版本 -->
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+	</ItemGroup>
+
+</Project>

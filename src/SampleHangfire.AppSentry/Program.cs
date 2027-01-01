@@ -1,17 +1,14 @@
 ﻿using Hangfire;
-using SampleHangfire.AppSentry.AuthorizationFilters;
 using SampleHangfire.AppSentry.JobHandlers;
+using SampleHangfire.ServiceDefaults;
 using Serilog;
 using Serilog.Exceptions;
 using Sentry.Hangfire;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllers();
-
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+// Controllers, OpenAPI and the system clock shared by the sample apps
+builder.AddServiceDefaults();
 
 // Learn more about configuring Hangfire at https://docs.hangfire.io/en/latest/
 builder.Services.AddHangfire(configuration =>
@@ -41,42 +38,13 @@ builder.Host.UseSerilog();
 // Learn more about configuring  Sentry at https://docs.sentry.io/platforms/dotnet/guides/aspnetcore/
 builder.WebHost.UseSentry();
 
-builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<PerMinuteJobHandler>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-	app.MapOpenApi();
-}
+// Request pipeline with the Hangfire dashboard at /hangfire
+app.UseServiceDefaults();
 
-app.UseHttpsRedirection();
-
-app.UseAuthentication();
-
-app.UseAuthorization();
-
-app.UseHangfireDashboard("/hangfire", new DashboardOptions
-{
-	Authorization =
-	[
-		new DashboardAuthorizationFilter()
-	],
-	IsReadOnlyFunc = (context) => false
-});
-
-app.MapControllers();
-
-RecurringJob.AddOrUpdate(
-	nameof(PerMinuteJobHandler),
-	(PerMinuteJobHandler handler) => handler.ExecuteAsync(),
-	"0 */1 * * * *",
-	new RecurringJobOptions
-	{
-		TimeZone = TimeZoneInfo.FindSystemTimeZoneById("Asia/Shanghai")
-	}
-);
+RecurringJobDefaults.AddOrUpdate((PerMinuteJobHandler handler) => handler.ExecuteAsync(), "0 */1 * * * *");
 
 await app.RunAsync().ConfigureAwait(false);

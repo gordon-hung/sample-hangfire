@@ -20,6 +20,8 @@ This repository contains one small ASP.NET Core app per Hangfire feature. Every 
 | `SampleHangfire.AppOpenTelemetry` | Tracing Hangfire jobs with OpenTelemetry |
 | `SampleHangfire.AppSentry` | Error monitoring of jobs with `Sentry.Hangfire` |
 
+Each app keeps its Hangfire storage, server and jobs in its own `Program.cs`. The Web API plumbing that is the same in every app except `AppAuthorization` (controllers, OpenAPI, the open dashboard, `InfoController`) lives in `SampleHangfire.ServiceDefaults`, together with `RecurringJobDefaults`, a short form of the registration that `SampleHangfire.AppRecurringJobs` shows step by step.
+
 ## Key features of Hangfire
 
 1. **Background processing** - long-running or deferred work (sending email, processing images) runs in the background without blocking the main flow.

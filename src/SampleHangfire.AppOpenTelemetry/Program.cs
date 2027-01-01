@@ -1,6 +1,6 @@
 ﻿using Hangfire;
-using SampleHangfire.AppOpenTelemetry.AuthorizationFilters;
 using SampleHangfire.AppOpenTelemetry.JobHandlers;
+using SampleHangfire.ServiceDefaults;
 using OpenTelemetry.Exporter;
 using OpenTelemetry.Resources;
 using OpenTelemetry;
@@ -9,18 +9,14 @@ using OpenTelemetry.Trace;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllers();
-
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+// Controllers, OpenAPI and the system clock shared by the sample apps
+builder.AddServiceDefaults();
 
 // Learn more about configuring Hangfire at https://docs.hangfire.io/en/latest/
 builder.Services.AddHangfire(configuration => configuration
 	.UseInMemoryStorage())
 	.AddHangfireServer(options => options.SchedulePollingInterval = TimeSpan.FromSeconds(1));
 
-builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<PerSecondJobHandler>();
 builder.Services.AddSingleton<PerMinuteJobHandler>();
 builder.Services.AddSingleton<PerHourJobHandler>();
@@ -52,57 +48,11 @@ builder.Services.AddOpenTelemetry()
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-	app.MapOpenApi();
-}
+// Request pipeline with the Hangfire dashboard at /hangfire
+app.UseServiceDefaults();
 
-app.UseHttpsRedirection();
-
-app.UseAuthentication();
-
-app.UseAuthorization();
-
-app.UseHangfireDashboard("/hangfire", new DashboardOptions
-{
-	Authorization =
-	[
-		new DashboardAuthorizationFilter()
-	],
-	IsReadOnlyFunc = (context) => false
-});
-
-app.MapControllers();
-
-RecurringJob.AddOrUpdate(
-	nameof(PerSecondJobHandler),
-	(PerSecondJobHandler handler) => handler.ExecuteAsync(),
-	"*/1 * * * * *",
-	new RecurringJobOptions
-	{
-		TimeZone = TimeZoneInfo.FindSystemTimeZoneById("Asia/Shanghai")
-	}
-);
-
-RecurringJob.AddOrUpdate(
-	nameof(PerMinuteJobHandler),
-	(PerMinuteJobHandler handler) => handler.ExecuteAsync(),
-	"0 */1 * * * *",
-	new RecurringJobOptions
-	{
-		TimeZone = TimeZoneInfo.FindSystemTimeZoneById("Asia/Shanghai")
-	}
-);
-
-RecurringJob.AddOrUpdate(
-	nameof(PerHourJobHandler),
-	(PerHourJobHandler handler) => handler.ExecuteAsync(),
-	"0 0 */1 * * *",
-	new RecurringJobOptions
-	{
-		TimeZone = TimeZoneInfo.FindSystemTimeZoneById("Asia/Shanghai")
-	}
-);
+RecurringJobDefaults.AddOrUpdate((PerSecondJobHandler handler) => handler.ExecuteAsync(), "*/1 * * * * *");
+RecurringJobDefaults.AddOrUpdate((PerMinuteJobHandler handler) => handler.ExecuteAsync(), "0 */1 * * * *");
+RecurringJobDefaults.AddOrUpdate((PerHourJobHandler handler) => handler.ExecuteAsync(), "0 0 */1 * * *");
 
 await app.RunAsync().ConfigureAwait(false);

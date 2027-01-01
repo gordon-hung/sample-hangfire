@@ -20,6 +20,8 @@
 | `SampleHangfire.AppOpenTelemetry` | 以 OpenTelemetry 追蹤 Hangfire 任務 |
 | `SampleHangfire.AppSentry` | 以 `Sentry.Hangfire` 監控任務錯誤 |
 
+各應用程式的 Hangfire 儲存、伺服器與任務保留在自己的 `Program.cs`。除了 `AppAuthorization` 以外都相同的 Web API 基礎設定（controller、OpenAPI、開放的儀表板、`InfoController`）放在 `SampleHangfire.ServiceDefaults`，其中的 `RecurringJobDefaults` 是週期任務註冊的簡寫，完整步驟請看 `SampleHangfire.AppRecurringJobs`。
+
 ## Hangfire 的核心特點
 
 1. **背景任務處理**：長時間執行或需要延遲的任務（如發送電子郵件、處理圖片）在背景執行，不阻塞主流程。
